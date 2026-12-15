@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamFlix - Projeto I</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO E MENU OCULTÁVEL (SEM JAVASCRIPT) -->
+  <header class="cabecalho">
+    <a href="#landing" class="logo">StreamFlix</a>
+
+    <!-- Checkbox escondida para abrir/fechar o menu -->
+    <input type="checkbox" id="menu-toggle" class="sr-only">
+    <label for="menu-toggle" class="btn-menu">☰ Menu</label>
+
+    <nav class="menu-navegacao" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#landing">Início</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#configuracoes">Configurações</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. LANDING PAGE -->
+    <section id="landing" class="vista vista-inicial">
+      <div class="hero">
+        <img src="destaque.jpg" alt="Cena principal do filme Horizonte Perdido">
+        <div class="hero-info">
+          <h1>Horizonte Perdido</h1>
+          <p>Uma aventura épica pelos limites do desconhecido. Já disponível em 4K.</p>
+          <a href="#catalogo" class="btn-principal">Explorar Catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MOSAICO DE VÍDEOS COM FILTROS POR CATEGORIA -->
+    <section id="catalogo" class="vista">
+      <h2>Catálogo de Vídeos</h2>
+
+      <!-- Botões de filtro (5 categorias obrigatórias + Todas) -->
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+        <input type="radio" name="categoria" id="cat-todas" checked>
+        <label for="cat-todas">Todas</label>
+
+        <input type="radio" name="categoria" id="cat-series">
+        <label for="cat-series">Séries</label>
+
+        <input type="radio" name="categoria" id="cat-filmes">
+        <label for="cat-filmes">Filmes</label>
+
+        <input type="radio" name="categoria" id="cat-curtas">
+        <label for="cat-curtas">Curtas</label>
+
+        <input type="radio" name="categoria" id="cat-originais">
+        <label for="cat-originais">Originais</label>
+
+        <input type="radio" name="categoria" id="cat-documentarios">
+        <label for="cat-documentarios">Documentários</label>
+      </div>
+
+      <!-- Grelha com os cartões -->
+      <div class="grelha-videos">
+        <article class="cartao" data-cat="series">
+          <a href="#detalhe-1">
+            <img src="foto1.jpg" alt="Capa da série Código Oculto">
+            <h3>Código Oculto</h3>
+            <p>2026</p>
+          </a>
+        </article>
+
+        <article class="cartao" data-cat="filmes">
+          <a href="#detalhe-2">
+            <img src="foto2.jpg" alt="Capa do filme A Última Fronteira">
+            <h3>A Última Fronteira</h3>
+            <p>2025</p>
+          </a>
+        </article>
+
+        <article class="cartao" data-cat="curtas">
+          <a href="#detalhe-1">
+            <img src="foto3.jpg" alt="Capa da curta-metragem O Relógio">
+            <h3>O Relógio</h3>
+            <p>2024</p>
+          </a>
+        </article>
+
+        <article class="cartao" data-cat="originais">
+          <a href="#detalhe-2">
+            <img src="foto4.jpg" alt="Capa do original Ilha Atlântica">
+            <h3>Ilha Atlântica</h3>
+            <p>2026</p>
+          </a>
+        </article>
+
+        <article class="cartao" data-cat="documentarios">
+          <a href="#detalhe-1">
+            <img src="foto5.jpg" alt="Capa do documentário Planeta Azul">
+            <h3>Planeta Azul</h3>
+            <p>2023</p>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. DETALHES DO VÍDEO (EXEMPLO 1) -->
+    <section id="detalhe-1" class="vista">
+      <a href="#catalogo" class="btn-voltar">← Voltar ao catálogo</a>
+      <article class="detalhe-box">
+        <h2>Código Oculto</h2>
+        <p class="ano">Ano: 2026</p>
+        <div class="avaliacao">
+          <span aria-hidden="true">★★★★☆</span>
+          <span class="sr-only">Avaliação: 4 de 5 estrelas</span>
+        </div>
+        <p class="sinopse">
+          Um grupo de programadores descobre uma anomalia na rede global que ameaça apagar toda a informação digital do mundo.
+        </p>
+      </article>
+    </section>
+
+    <!-- DETALHES DO VÍDEO (EXEMPLO 2) -->
+    <section id="detalhe-2" class="vista">
+      <a href="#catalogo" class="btn-voltar">← Voltar ao catálogo</a>
+      <article class="detalhe-box">
+        <h2>A Última Fronteira</h2>
+        <p class="ano">Ano: 2025</p>
+        <div class="avaliacao">
+          <span aria-hidden="true">★★★★★</span>
+          <span class="sr-only">Avaliação: 5 de 5 estrelas</span>
+        </div>
+        <p class="sinopse">
+          Num futuro próximo, uma expedição espacial parte em busca de um novo planeta habitável além do sistema solar.
+        </p>
+      </article>
+    </section>
+
+    <!-- 4. PÁGINA DE CONFIGURAÇÕES (5 TOGGLES ON/OFF) -->
+    <section id="configuracoes" class="vista">
+      <h2>Configurações</h2>
+      <form>
+        <fieldset>
+          <legend>Preferências de Reprodução</legend>
+
+          <div class="toggle-linha">
+            <input type="checkbox" id="cfg-legendas" checked>
+            <label for="cfg-legendas">Legendas</label>
+          </div>
+
+          <div class="toggle-linha">
+            <input type="checkbox" id="cfg-velocidade">
+            <label for="cfg-velocidade">Controlo de velocidade</label>
+          </div>
+
+          <div class="toggle-linha">
+            <input type="checkbox" id="cfg-atalhos" checked>
+            <label for="cfg-atalhos">Atalhos</label>
+          </div>
+
+          <div class="toggle-linha">
+            <input type="checkbox" id="cfg-voz">
+            <label for="cfg-voz">Comandos de voz</label>
+          </div>
+
+          <div class="toggle-linha">
+            <input type="checkbox" id="cfg-4k" checked>
+            <label for="cfg-4k">Qualidade 2K/4K</label>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Design Hipermédia - Projeto I (2026/2027)</p>
+  </footer>
+
+</body>
+</html>
