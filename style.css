@@ -1,0 +1,334 @@
+/* =========================================
+   1. VARIÁVEIS E CONFIGURAÇÃO BASE
+   ========================================= */
+:root {
+  --cor-fundo: #121212;
+  --cor-cartao: #1e1e1e;
+  --cor-texto: #ffffff;
+  --cor-texto-secundario: #cccccc;
+  --cor-destaque: #c80815;
+  --espaco: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Esconde elementos visualmente mas mantém acessíveis para leitores de ecrã */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* =========================================
+   2. CABEÇALHO E MENU OCULTÁVEL
+   ========================================= */
+.cabecalho {
+  background-color: var(--cor-cartao);
+  padding: var(--espaco);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+
+  .logo {
+    color: var(--cor-destaque);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .btn-menu {
+    background-color: var(--cor-destaque);
+    color: var(--cor-texto);
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .menu-navegacao {
+    display: none;
+    width: 100%;
+    margin-top: var(--espaco);
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    a {
+      color: var(--cor-texto);
+      text-decoration: none;
+      display: block;
+      padding: 0.5rem;
+      background-color: var(--cor-fundo);
+      border-radius: 4px;
+    }
+  }
+
+  /* Abre o menu quando a checkbox está ativa */
+  &:has(#menu-toggle:checked) .menu-navegacao {
+    display: block;
+  }
+
+  /* Foco visível ao navegar com teclado (Tab) */
+  &:has(#menu-toggle:focus-visible) .btn-menu {
+    outline: 3px solid var(--cor-texto);
+  }
+}
+
+/* =========================================
+   3. LÓGICA SPA (VISTAS SEM JAVASCRIPT)
+   ========================================= */
+.vista {
+  display: none;
+  padding: var(--espaco);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.vista:target {
+  display: block;
+}
+
+body:not(:has(.vista:target)) .vista-inicial {
+  display: block;
+}
+
+/* =========================================
+   4. LANDING PAGE
+   ========================================= */
+.hero {
+  background-color: var(--cor-cartao);
+  border-radius: 8px;
+  overflow: hidden;
+
+  .hero-info {
+    padding: var(--espaco);
+
+    h1 {
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: var(--cor-texto-secundario);
+      margin-bottom: 1.2rem;
+    }
+  }
+}
+
+.btn-principal, .btn-voltar {
+  display: inline-block;
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto);
+  text-decoration: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* =========================================
+   5. CATÁLOGO, FILTROS E CONTAINER QUERIES
+   ========================================= */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--espaco) 0;
+
+  input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+  }
+
+  label {
+    background-color: var(--cor-cartao);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border: 1px solid #444;
+  }
+
+  input[type="radio"]:checked + label {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+  }
+
+  input[type="radio"]:focus-visible + label {
+    outline: 2px solid var(--cor-texto);
+  }
+}
+
+/* Filtragem dinâmica usando :has() */
+#catalogo {
+  &:has(#cat-series:checked) .cartao:not([data-cat="series"]),
+  &:has(#cat-filmes:checked) .cartao:not([data-cat="filmes"]),
+  &:has(#cat-curtas:checked) .cartao:not([data-cat="curtas"]),
+  &:has(#cat-originais:checked) .cartao:not([data-cat="originais"]),
+  &:has(#cat-documentarios:checked) .cartao:not([data-cat="documentarios"]) {
+    display: none;
+  }
+}
+
+.grelha-videos {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco);
+}
+
+@container (min-width: 400px) {
+  .grelha-videos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container (min-width: 700px) {
+  .grelha-videos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cartao {
+  background-color: var(--cor-cartao);
+  border-radius: 6px;
+  overflow: hidden;
+
+  a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    display: block;
+  }
+
+  h3 {
+    padding: 0.5rem 0.8rem 0.2rem;
+    font-size: 1.1rem;
+  }
+
+  p {
+    padding: 0 0.8rem 0.8rem;
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================
+   6. DETALHES DO VÍDEO
+   ========================================= */
+.detalhe-box {
+  background-color: var(--cor-cartao);
+  padding: var(--espaco);
+  border-radius: 8px;
+  margin-top: var(--espaco);
+
+  .avaliacao {
+    color: #ffd700;
+    font-size: 1.4rem;
+    margin: 0.5rem 0;
+  }
+}
+
+/* =========================================
+   7. CONFIGURAÇÕES (TOGGLES ON/OFF)
+   ========================================= */
+fieldset {
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: var(--espaco);
+  margin-top: var(--espaco);
+  background-color: var(--cor-cartao);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: bold;
+}
+
+.toggle-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #333;
+
+  input[type="checkbox"] {
+    appearance: none;
+    width: 48px;
+    height: 26px;
+    background-color: #555;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: white;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+    }
+
+    &:checked {
+      background-color: var(--cor-destaque);
+    }
+
+    &:checked::before {
+      transform: translateX(22px);
+    }
+  }
+}
+
+/* =========================================
+   8. FOOTER E MEDIA QUERIES (ECRÃS MAIORES)
+   ========================================= */
+footer {
+  text-align: center;
+  padding: 2rem var(--espaco);
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .cabecalho .btn-menu {
+    display: none;
+  }
+
+  .cabecalho .menu-navegacao {
+    display: block;
+    width: auto;
+    margin-top: 0;
+
+    ul {
+      flex-direction: row;
+    }
+  }
+}
