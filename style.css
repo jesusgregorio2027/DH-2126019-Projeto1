@@ -332,14 +332,3 @@ footer {
     }
   }
 }
-#detalhe-3:target,
-#detalhe-4:target,
-#detalhe-5:target {
-  display: block;
-}
-
-body:has(#detalhe-3:target) .vista-inicial,
-body:has(#detalhe-4:target) .vista-inicial,
-body:has(#detalhe-5:target) .vista-inicial {
-  display: none;
-}
